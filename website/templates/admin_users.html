@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manage Users | Vehicle Price AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="navbar">
+    <h2>Vehicle Price AI</h2>
+    <div>
+        <a href="/admin_dashboard">Dashboard</a>
+        <a href="/admin/checks">Vehicle Checks</a>
+        <a href="/admin/analytics">Analytics</a>
+        <a href="/logout">Logout</a>
+    </div>
+</div>
+
+<div class="container">
+
+    <h1>Manage Users</h1>
+
+    <p>
+        View, search and manage registered system users.
+    </p>
+
+    <div class="card">
+
+        <form method="GET">
+            <label>Search User</label>
+            <input type="text"
+                   name="search"
+                   placeholder="Search by name or email"
+                   value="{{ search }}">
+
+            <br><br>
+
+            <button type="submit">Search</button>
+
+            <a class="btn" href="/admin/users">
+                Clear
+            </a>
+        </form>
+
+    </div>
+
+    <div class="card">
+
+        <h2>User Records</h2>
+
+        <table>
+            <tr>
+                <th>User ID</th>
+                <th>Full Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Action</th>
+            </tr>
+
+            {% for user in users %}
+            <tr>
+                <td>{{ user["user_id"] }}</td>
+                <td>{{ user["full_name"] }}</td>
+                <td>{{ user["email"] }}</td>
+
+                <td>
+                    {% if user["role"] == "admin" %}
+                        <span style="color:#06B6D4; font-weight:bold;">
+                            Admin
+                        </span>
+                    {% else %}
+                        <span style="color:#00ff88; font-weight:bold;">
+                            Customer
+                        </span>
+                    {% endif %}
+                </td>
+
+                <td>
+                    {% if user["role"] != "admin" %}
+                        <a class="btn"
+                           href="/delete_user/{{ user['user_id'] }}"
+                           onclick="return confirm('Delete this user?')">
+                            Delete
+                        </a>
+                    {% else %}
+                        <span style="color:#94A3B8;">Protected</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <br>
+
+        <a class="btn" href="/admin_dashboard">
+            Back to Dashboard
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Customer Dashboard | Vehicle Price AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="navbar">
+    <h2>Vehicle Price AI</h2>
+    <div>
+        <a href="/customer_dashboard">Dashboard</a>
+        <a href="/history">History</a>
+        <a href="/logout">Logout</a>
+    </div>
+</div>
+
+<div class="container">
+
+    <h1>Welcome to Vehicle Price AI</h1>
+
+    <div class="card">
+        <h2>AI-Powered Vehicle Price Analysis</h2>
+
+        <p>
+            Analyze vehicle market prices using machine learning and identify whether a listed price is fair, overpriced, or underpriced.
+        </p>
+
+        <br>
+
+        <a class="btn" href="/vehicle_check">
+            Start Vehicle Analysis
+        </a>
+    </div>
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <h3>Prediction</h3>
+            <p>AI</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Price Status</h3>
+            <p>Live</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>History</h3>
+            <p>Saved</p>
+        </div>
+
+    </div>
+
+    <div class="card">
+        <h2>Quick Actions</h2>
+
+        <a class="btn" href="/vehicle_check">Check Vehicle Price</a>
+        <a class="btn" href="/history">View Prediction History</a>
+    </div>
+
+</div>
+
+</body>
+</html>

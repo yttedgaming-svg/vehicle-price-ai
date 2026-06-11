@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prediction History | Vehicle Price AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="navbar">
+    <h2>Vehicle Price AI</h2>
+    <div>
+        <a href="/customer_dashboard">Dashboard</a>
+        <a href="/vehicle_check">New Analysis</a>
+        <a href="/logout">Logout</a>
+    </div>
+</div>
+
+<div class="container">
+
+    <h1>My Prediction History</h1>
+
+    <p>
+        View your previous vehicle price analysis records and AI prediction results.
+    </p>
+
+    <div class="card">
+
+        <table>
+            <tr>
+                <th>Vehicle</th>
+                <th>Listed Price</th>
+                <th>Predicted Price</th>
+                <th>Result</th>
+                <th>Date</th>
+            </tr>
+
+            {% for check in checks %}
+            <tr>
+                <td>
+                    <strong>{{ check["brand"] }} {{ check["model"] }}</strong><br>
+                    <small>{{ check["year"] }} | {{ check["mileage"] }} km</small>
+                </td>
+
+                <td>Rs. {{ "{:,.0f}".format(check["listed_price"]) }}</td>
+
+                <td>Rs. {{ "{:,.0f}".format(check["predicted_price"]) }}</td>
+
+                <td>
+                    {% if check["result"] == "Fair Price" %}
+                        <span style="color:#00ff88; font-weight:bold;">
+                            {{ check["result"] }}
+                        </span>
+                    {% elif check["result"] == "Overpriced" %}
+                        <span style="color:#ff4d4d; font-weight:bold;">
+                            {{ check["result"] }}
+                        </span>
+                    {% else %}
+                        <span style="color:#ffb347; font-weight:bold;">
+                            {{ check["result"] }}
+                        </span>
+                    {% endif %}
+                </td>
+
+                <td>{{ check["check_date"] }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <br>
+
+        <a class="btn" href="/vehicle_check">
+            New Price Analysis
+        </a>
+
+        <a class="btn" href="/customer_dashboard">
+            Back to Dashboard
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

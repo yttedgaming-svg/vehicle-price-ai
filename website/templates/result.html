@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Vehicle Valuation Report | Vehicle Price AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="navbar">
+    <h2>Vehicle Price AI</h2>
+    <div>
+        <a href="/customer_dashboard">Dashboard</a>
+        <a href="/history">History</a>
+        <a href="/logout">Logout</a>
+    </div>
+</div>
+
+<div class="container">
+
+    <div class="card" style="text-align:center;">
+
+        <h1>Vehicle Valuation Report</h1>
+
+        <p>
+            AI-powered price comparison based on historical vehicle market data.
+        </p>
+
+        <br>
+
+        {% if result == "Fair Price" %}
+            <div class="stat-card" style="border-color:#00ff88;">
+                <h2 style="color:#00ff88;">✓ FAIR PRICE</h2>
+                <p style="font-size:34px;">
+                    Rs. {{ "{:,.0f}".format(predicted_price) }}
+                </p>
+            </div>
+
+        {% elif result == "Overpriced" %}
+            <div class="stat-card" style="border-color:#ff4d4d;">
+                <h2 style="color:#ff4d4d;">✗ OVERPRICED</h2>
+                <p style="font-size:34px;">
+                    Rs. {{ "{:,.0f}".format(predicted_price) }}
+                </p>
+            </div>
+
+        {% else %}
+            <div class="stat-card" style="border-color:#ffb347;">
+                <h2 style="color:#ffb347;">↓ UNDERPRICED</h2>
+                <p style="font-size:34px;">
+                    Rs. {{ "{:,.0f}".format(predicted_price) }}
+                </p>
+            </div>
+        {% endif %}
+
+    </div>
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <h3>Listed Price</h3>
+            <p>Rs. {{ "{:,.0f}".format(listed_price) }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Price Difference</h3>
+            <p>Rs. {{ "{:,.0f}".format(abs_difference) }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Difference</h3>
+            <p>{{ difference_percentage }}%</p>
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Vehicle Details</h2>
+
+        <table>
+            <tr>
+                <th>Brand</th>
+                <td>{{ brand }}</td>
+            </tr>
+
+            <tr>
+                <th>Model</th>
+                <td>{{ model }}</td>
+            </tr>
+
+            <tr>
+                <th>Manufactured Year</th>
+                <td>{{ year }}</td>
+            </tr>
+
+            <tr>
+                <th>Mileage</th>
+                <td>{{ mileage }} km</td>
+            </tr>
+
+            <tr>
+                <th>Location</th>
+                <td>{{ location }}</td>
+            </tr>
+        </table>
+
+    </div>
+
+    <div class="card" style="text-align:center;">
+
+        <h2>Price Decision Summary</h2>
+
+        {% if result == "Fair Price" %}
+            <p>
+                The listed price is close to the predicted fair market value.
+                This vehicle appears to be reasonably priced.
+            </p>
+
+        {% elif result == "Overpriced" %}
+            <p>
+                The listed price is higher than the predicted fair market value.
+                The vehicle may be overpriced compared with similar market records.
+            </p>
+
+        {% else %}
+            <p>
+                The listed price is lower than the predicted fair market value.
+                The vehicle may be underpriced compared with similar market records.
+            </p>
+        {% endif %}
+
+        <br>
+
+        <a class="btn" href="/vehicle_check">
+            Analyze Another Vehicle
+        </a>
+
+        <a class="btn" href="/customer_dashboard">
+            Dashboard
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

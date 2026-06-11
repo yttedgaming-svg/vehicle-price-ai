@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Analytics Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <h1>Analytics Dashboard</h1>
+
+        <table>
+            <tr>
+                <th>Total Users</th>
+                <th>Total Checks</th>
+                <th>Average Price</th>
+            </tr>
+
+            <tr>
+                <td>{{ total_users }}</td>
+                <td>{{ total_checks }}</td>
+                <td>Rs. {{ "{:,.0f}".format(avg_price) }}</td>
+            </tr>
+        </table>
+
+        <br>
+
+        <table>
+            <tr>
+                <th>Fair Price</th>
+                <th>Overpriced</th>
+                <th>Underpriced</th>
+            </tr>
+
+            <tr>
+                <td>{{ fair_count }}</td>
+                <td>{{ overpriced_count }}</td>
+                <td>{{ underpriced_count }}</td>
+            </tr>
+        </table>
+
+        <br>
+
+        <h2>Most Searched Brands</h2>
+
+        <table>
+            <tr>
+                <th>Brand</th>
+                <th>Total Searches</th>
+            </tr>
+
+            {% for brand in top_brands %}
+            <tr>
+                <td>{{ brand["brand"] }}</td>
+                <td>{{ brand["total"] }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <br>
+
+        <h2>Most Searched Models</h2>
+
+        <table>
+            <tr>
+                <th>Model</th>
+                <th>Total Searches</th>
+            </tr>
+
+            {% for model in top_models %}
+            <tr>
+                <td>{{ model["model"] }}</td>
+                <td>{{ model["total"] }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <br>
+
+        <h2>Vehicle Price Analysis Distribution</h2>
+
+        <div style="width:500px; margin:auto;">
+            <canvas id="resultChart"></canvas>
+        </div>
+
+        <br><br>
+
+        <h2>Most Searched Brands Chart</h2>
+
+        <div style="width:700px; margin:auto;">
+            <canvas id="brandChart"></canvas>
+        </div>
+
+        <br><br>
+
+        <h2>Most Searched Models Chart</h2>
+
+        <div style="width:700px; margin:auto;">
+            <canvas id="modelChart"></canvas>
+        </div>
+
+        <br><br>
+
+        <h2>Recent Activity</h2>
+
+        <table>
+            <tr>
+                <th>Customer</th>
+                <th>Brand</th>
+                <th>Model</th>
+                <th>Result</th>
+                <th>Date</th>
+            </tr>
+
+            {% for check in recent_checks %}
+            <tr>
+                <td>{{ check["full_name"] }}</td>
+                <td>{{ check["brand"] }}</td>
+                <td>{{ check["model"] }}</td>
+                <td>{{ check["result"] }}</td>
+                <td>{{ check["check_date"] }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <br><br>
+
+        <a class="btn" href="/admin_dashboard">
+            Back to Dashboard
+        </a>
+
+    </div>
+
+</div>
+
+<script>
+
+const ctx = document.getElementById('resultChart');
+
+new Chart(ctx, {
+    type: 'pie',
+    data: {
+        labels: [
+            'Fair Price',
+            'Overpriced',
+            'Underpriced'
+        ],
+        datasets: [{
+            data: [
+                {{ fair_count }},
+                {{ overpriced_count }},
+                {{ underpriced_count }}
+            ]
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                position: 'bottom'
+            }
+        }
+    }
+});
+
+</script>
+
+<script>
+
+const brandCtx = document.getElementById('brandChart');
+
+new Chart(brandCtx, {
+    type: 'bar',
+    data: {
+        labels: {{ brand_labels | tojson }},
+        datasets: [{
+            label: 'Total Searches',
+            data: {{ brand_counts | tojson }}
+        }]
+    },
+    options: {
+        responsive: true,
+        scales: {
+            y: {
+                beginAtZero: true
+            }
+        }
+    }
+});
+
+</script>
+
+<script>
+
+const modelCtx = document.getElementById('modelChart');
+
+new Chart(modelCtx, {
+    type: 'bar',
+    data: {
+        labels: {{ model_labels | tojson }},
+        datasets: [{
+            label: 'Total Searches',
+            data: {{ model_counts | tojson }}
+        }]
+    },
+    options: {
+        responsive: true,
+        scales: {
+            y: {
+                beginAtZero: true
+            }
+        }
+    }
+});
+
+</script>
+
+</body>
+</html>

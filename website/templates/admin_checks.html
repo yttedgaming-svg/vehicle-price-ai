@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Vehicle Checks | Vehicle Price AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="navbar">
+    <h2>Vehicle Price AI</h2>
+    <div>
+        <a href="/admin_dashboard">Dashboard</a>
+        <a href="/admin/users">Users</a>
+        <a href="/admin/analytics">Analytics</a>
+        <a href="/logout">Logout</a>
+    </div>
+</div>
+
+<div class="container">
+
+    <h1>Vehicle Check Records</h1>
+
+    <p>
+        View and manage all vehicle price analyses performed by users.
+    </p>
+
+    <div class="card">
+
+        <form method="GET">
+
+            <label>Search Records</label>
+
+            <input type="text"
+                   name="search"
+                   placeholder="Search Brand, Model or Result"
+                   value="{{ search }}">
+
+            <br><br>
+
+            <button type="submit">
+                Search
+            </button>
+
+            <a class="btn" href="/admin/checks">
+                Clear
+            </a>
+
+        </form>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Vehicle Analysis Records</h2>
+
+        <table>
+
+            <tr>
+                <th>ID</th>
+                <th>Vehicle</th>
+                <th>Listed Price</th>
+                <th>Predicted Price</th>
+                <th>Result</th>
+                <th>Date</th>
+                <th>Action</th>
+            </tr>
+
+            {% for check in checks %}
+            <tr>
+
+                <td>{{ check["check_id"] }}</td>
+
+                <td>
+                    <strong>{{ check["brand"] }}</strong><br>
+                    {{ check["model"] }}
+                </td>
+
+                <td>
+                    Rs. {{ "{:,.0f}".format(check["listed_price"]) }}
+                </td>
+
+                <td>
+                    Rs. {{ "{:,.0f}".format(check["predicted_price"]) }}
+                </td>
+
+                <td>
+
+                    {% if check["result"] == "Fair Price" %}
+                        <span style="color:#00ff88; font-weight:bold;">
+                            Fair Price
+                        </span>
+
+                    {% elif check["result"] == "Overpriced" %}
+                        <span style="color:#ff4d4d; font-weight:bold;">
+                            Overpriced
+                        </span>
+
+                    {% else %}
+                        <span style="color:#ffb347; font-weight:bold;">
+                            Underpriced
+                        </span>
+
+                    {% endif %}
+
+                </td>
+
+                <td>{{ check["check_date"] }}</td>
+
+                <td>
+
+                    <a class="btn"
+                       href="/delete_check/{{ check['check_id'] }}"
+                       onclick="return confirm('Delete this vehicle check?')">
+
+                        Delete
+
+                    </a>
+
+                </td>
+
+            </tr>
+            {% endfor %}
+
+        </table>
+
+        <br>
+
+        <a class="btn" href="/admin_dashboard">
+            Back to Dashboard
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

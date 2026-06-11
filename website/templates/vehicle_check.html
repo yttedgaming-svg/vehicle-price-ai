@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Vehicle Price Check | Vehicle Price AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="navbar">
+    <h2>Vehicle Price AI</h2>
+    <div>
+        <a href="/customer_dashboard">Dashboard</a>
+        <a href="/history">History</a>
+        <a href="/logout">Logout</a>
+    </div>
+</div>
+
+<div class="container">
+
+    <div class="card">
+
+        <h1>Vehicle Price Analysis</h1>
+
+        <p>
+            Enter vehicle and market details below. The AI model will predict the fair market price
+            and compare it with the listed price.
+        </p>
+
+        <form method="POST">
+
+            <div class="stats-grid">
+
+                <div>
+                    <label>Vehicle Brand</label>
+                    <select name="brand" id="brand" required>
+                        {% for brand in brands %}
+                            <option value="{{ brand }}">{{ brand }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div>
+                    <label>Vehicle Model</label>
+                    <select name="model" id="model" required></select>
+                </div>
+
+                <div>
+                    <label>Manufactured Year</label>
+                    <input type="number" name="year" min="1990" max="2026" required>
+                </div>
+
+                <div>
+                    <label>Mileage (km)</label>
+                    <input type="number" name="mileage" min="0" required>
+                </div>
+
+                <div>
+                    <label>Location</label>
+                    <select name="location" required>
+                        {% for location in locations %}
+                            <option value="{{ location }}">{{ location }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div>
+                    <label>Listed Price (Rs.)</label>
+                    <input type="number" name="listed_price" min="0" required>
+                </div>
+
+            </div>
+
+            <br>
+
+            <button type="submit">
+                Analyze Vehicle Price
+            </button>
+
+            <a class="btn" href="/customer_dashboard">
+                Back to Dashboard
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script>
+const brandModels = {{ brand_models | tojson }};
+
+const brandSelect = document.getElementById("brand");
+const modelSelect = document.getElementById("model");
+
+function updateModels() {
+    const selectedBrand = brandSelect.value;
+    const models = brandModels[selectedBrand] || [];
+
+    modelSelect.innerHTML = "";
+
+    models.forEach(function(model) {
+        const option = document.createElement("option");
+        option.value = model;
+        option.textContent = model;
+        modelSelect.appendChild(option);
+    });
+}
+
+brandSelect.addEventListener("change", updateModels);
+updateModels();
+</script>
+
+
+</body>
+</html>

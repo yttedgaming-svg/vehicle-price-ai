@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Account | Vehicle Price AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="auth-container">
+
+        <div class="auth-form card">
+
+            <h1>Join Vehicle Price AI</h1>
+
+            <p>
+                Create your account and analyze vehicle prices using AI-powered market intelligence.
+            </p>
+
+            <form method="POST">
+
+                <label>Full Name</label>
+                <input type="text" name="full_name" placeholder="Enter your full name" required>
+
+                <br><br>
+
+                <label>Email Address</label>
+                <input type="email" name="email" placeholder="Enter your email" required>
+
+                <br><br>
+
+                <label>Password</label>
+                <input type="password" name="password" placeholder="Create a secure password" required>
+
+                <br><br>
+
+                <button type="submit" style="width:100%;">
+                    Create Account
+                </button>
+
+            </form>
+
+            <br>
+
+            <p>
+                Already have an account?
+                <a href="/login">Login Here</a>
+            </p>
+
+        </div>
+
+        <div class="auth-image">
+            <img src="{{ url_for('static', filename='images/register-banner.png') }}">
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

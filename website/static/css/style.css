@@ -1,0 +1,235 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #0F172A;
+    --card: rgba(255, 255, 255, 0.07);
+    --card-border: rgba(255, 255, 255, 0.14);
+    --purple: #8B5CF6;
+    --cyan: #06B6D4;
+    --text: #F8FAFC;
+    --muted: #94A3B8;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background:
+        radial-gradient(circle at top left, rgba(139, 92, 246, 0.25), transparent 35%),
+        radial-gradient(circle at bottom right, rgba(6, 182, 212, 0.2), transparent 35%),
+        var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+    padding: 45px 0;
+}
+
+.navbar {
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(14px);
+    padding: 18px 50px;
+    border-bottom: 1px solid var(--card-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar h2 {
+    margin: 0;
+    color: var(--text);
+}
+
+.navbar a {
+    margin-left: 22px;
+    color: var(--muted);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.navbar a:hover {
+    color: var(--cyan);
+}
+
+.card, .stat-card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    backdrop-filter: blur(18px);
+    border-radius: 22px;
+    padding: 32px;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.35);
+    margin-bottom: 25px;
+}
+
+h1, h2, h3 {
+    color: var(--text);
+}
+
+h1 {
+    font-size: 42px;
+    font-weight: 800;
+}
+
+h2 {
+    color: var(--cyan);
+}
+
+p {
+    color: var(--muted);
+}
+
+input, select {
+    width: 100%;
+    padding: 14px;
+    margin-top: 8px;
+    border-radius: 12px;
+    border: 1px solid var(--card-border);
+    background: rgba(255,255,255,0.08);
+    color: var(--text);
+}
+
+option {
+    color: #111827;
+}
+
+input:focus,
+select:focus {
+    outline: 2px solid var(--cyan);
+}
+
+button, .btn {
+    background: linear-gradient(135deg, var(--purple), var(--cyan));
+    color: white;
+    padding: 13px 28px;
+    border: none;
+    border-radius: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-block;
+    cursor: pointer;
+    margin: 5px;
+    transition: 0.3s;
+}
+
+button:hover, .btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(6,182,212,0.35);
+}
+
+a {
+    color: var(--cyan);
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    text-align: center;
+}
+
+.stat-card h3 {
+    color: var(--muted);
+    font-size: 15px;
+    text-transform: uppercase;
+}
+
+.stat-card p {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--text);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: rgba(255,255,255,0.04);
+    border-radius: 14px;
+    overflow: hidden;
+    margin-top: 15px;
+}
+
+th, td {
+    padding: 14px;
+    border-bottom: 1px solid var(--card-border);
+}
+
+th {
+    color: var(--cyan);
+    text-align: left;
+}
+
+tr:hover {
+    background: rgba(139, 92, 246, 0.14);
+}
+
+canvas {
+    background: rgba(255,255,255,0.95);
+    border-radius: 18px;
+    padding: 18px;
+}
+
+@media screen and (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        gap: 12px;
+        padding: 20px;
+    }
+
+    .navbar a {
+        margin: 8px;
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+
+    .container {
+        width: 94%;
+    }
+}
+
+.auth-container {
+    display: flex;
+    min-height: 80vh;
+    align-items: center;
+    gap: 30px;
+}
+
+.auth-form {
+    flex: 1;
+}
+
+.auth-image {
+    flex: 1;
+}
+
+.auth-image img {
+    width: 100%;
+    border-radius: 20px;
+    object-fit: cover;
+    height: 650px;
+}
+
+@media(max-width: 900px){
+
+    .auth-container{
+        flex-direction: column;
+    }
+
+    .auth-image{
+        display:none;
+    }
+
+}
+
