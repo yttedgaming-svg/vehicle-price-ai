@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dataset Validation</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="navbar">
+    <h2>Vehicle Price Fairness System</h2>
+
+    <div>
+        <a href="/admin_dashboard">Dashboard</a>
+        <a href="/logout">Logout</a>
+    </div>
+</div>
+
+<div class="container">
+
+    <h1>Dataset Validation</h1>
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <h3>Total Records</h3>
+            <p>{{ total_records }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Vehicle Brands</h3>
+            <p>{{ total_brands }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Vehicle Models</h3>
+            <p>{{ total_models }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Duplicate Rows</h3>
+            <p>{{ duplicates }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Missing Values</h3>
+            <p>{{ missing_values }}</p>
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Dataset Status</h2>
+
+        <p>
+            The uploaded dataset has been successfully validated.
+        </p>
+
+        <p>
+            If everything looks correct, click the button below to retrain
+            the AI prediction model.
+        </p>
+
+        <form action="/train_uploaded_dataset" method="POST">
+
+            <button type="submit">
+
+                Train AI Model
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

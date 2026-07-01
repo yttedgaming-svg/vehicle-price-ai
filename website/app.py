@@ -1,3 +1,8 @@
+import tempfile
+import shutil
+import subprocess
+from werkzeug.utils import secure_filename
+from flask import flash
 import os
 import pandas as pd
 import joblib
@@ -9,6 +14,7 @@ from werkzeug.security import generate_password_hash
 from werkzeug.security import check_password_hash
 
 app = Flask(__name__)
+app.config["UPLOAD_FOLDER"] = "website/uploads"
 app.secret_key = "vehicle_project_secret_key"
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -466,6 +472,59 @@ def vehicle_check():
     )
 
 
+@app.route("/upload_dataset", methods=["POST"])
+def upload_dataset():
+
+    if "dataset" not in request.files:
+        flash("No file selected.")
+        return redirect("/admin_dashboard")
+
+    file = request.files["dataset"]
+
+    if file.filename == "":
+        flash("Please choose a dataset.")
+        return redirect("/admin_dashboard")
+
+    filename = secure_filename(file.filename)
+
+    upload_path = os.path.join(
+        app.config["UPLOAD_FOLDER"],
+        filename
+    )
+
+    file.save(upload_path)
+
+    try:
+
+        # Read uploaded dataset
+        if filename.lower().endswith(".xlsx"):
+            df = pd.read_excel(upload_path)
+        else:
+            df = pd.read_csv(upload_path)
+
+        total_records = len(df)
+        total_brands = df["Brand"].nunique()
+        total_models = df["Model"].nunique()
+        duplicates = df.duplicated().sum()
+        missing_values = df.isnull().sum().sum()
+
+        # Save uploaded file path in session
+        session["uploaded_dataset"] = upload_path
+
+        return render_template(
+            "dataset_validation.html",
+            total_records=total_records,
+            total_brands=total_brands,
+            total_models=total_models,
+            duplicates=duplicates,
+            missing_values=missing_values
+        )
+
+    except Exception as e:
+
+        flash(f"Dataset validation failed: {e}")
+        return redirect("/admin_dashboard")
+
 @app.route("/logout")
 def logout():
     session.clear()
@@ -474,3 +533,4 @@ def logout():
 
 if __name__ == "__main__":
     app.run(debug=True)
+
