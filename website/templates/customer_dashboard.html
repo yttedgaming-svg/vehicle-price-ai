@@ -2,61 +2,194 @@
 <html>
 <head>
     <title>Customer Dashboard | Vehicle Price AI</title>
+
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
 </head>
 <body>
 
 <div class="navbar">
-    <h2>Vehicle Price AI</h2>
+
+    <h2>🚗 Vehicle Price AI</h2>
+
     <div>
-        <a href="/customer_dashboard">Dashboard</a>
-        <a href="/history">History</a>
-        <a href="/logout">Logout</a>
+        <a href="/customer_dashboard">
+            <i class="fa-solid fa-house"></i> Dashboard
+        </a>
+
+        <a href="/vehicle_check">
+            <i class="fa-solid fa-car"></i> Vehicle Check
+        </a>
+
+        <a href="/history">
+            <i class="fa-solid fa-clock-rotate-left"></i> History
+        </a>
+
+        <a href="/logout">
+            <i class="fa-solid fa-right-from-bracket"></i> Logout
+        </a>
     </div>
+
 </div>
 
 <div class="container">
 
-    <h1>Welcome to Vehicle Price AI</h1>
+    <h1>Welcome Back 👋</h1>
+
+    <p>
+        Use Artificial Intelligence to estimate a vehicle's fair market value
+        based on historical vehicle listings collected from the Sri Lankan market.
+    </p>
+
+    <br>
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <i class="fa-solid fa-brain fa-2x"></i>
+
+            <h3>AI Engine</h3>
+
+            <p>Active</p>
+        </div>
+
+        <div class="stat-card">
+            <i class="fa-solid fa-chart-line fa-2x"></i>
+
+            <h3>Prediction</h3>
+
+            <p>Live</p>
+        </div>
+
+        <div class="stat-card">
+            <i class="fa-solid fa-database fa-2x"></i>
+
+            <h3>Dataset</h3>
+
+            <p>Updated</p>
+        </div>
+
+        <div class="stat-card">
+            <i class="fa-solid fa-shield-halved fa-2x"></i>
+
+            <h3>Security</h3>
+
+            <p>Protected</p>
+        </div>
+
+    </div>
 
     <div class="card">
-        <h2>AI-Powered Vehicle Price Analysis</h2>
+
+        <h2>
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            AI Vehicle Price Analysis
+        </h2>
 
         <p>
-            Analyze vehicle market prices using machine learning and identify whether a listed price is fair, overpriced, or underpriced.
+
+            Predict the fair market price of any vehicle using our
+            Random Forest Machine Learning model trained on historical
+            Sri Lankan vehicle market data.
+
         </p>
 
         <br>
 
         <a class="btn" href="/vehicle_check">
+
+            <i class="fa-solid fa-car"></i>
+
             Start Vehicle Analysis
+
         </a>
+
     </div>
 
-    <div class="stats-grid">
+    <div class="card">
 
-        <div class="stat-card">
-            <h3>Prediction</h3>
-            <p>AI</p>
-        </div>
+        <h2>
 
-        <div class="stat-card">
-            <h3>Price Status</h3>
-            <p>Live</p>
-        </div>
+            <i class="fa-solid fa-bolt"></i>
 
-        <div class="stat-card">
-            <h3>History</h3>
-            <p>Saved</p>
+            Quick Actions
+
+        </h2>
+
+        <div style="display:flex;flex-wrap:wrap;gap:15px;">
+
+            <a class="btn" href="/vehicle_check">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                Check Vehicle Price
+
+            </a>
+
+            <a class="btn" href="/history">
+
+                <i class="fa-solid fa-clock-rotate-left"></i>
+
+                Prediction History
+
+            </a>
+
+            <a class="btn" href="/logout">
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+
+                Logout
+
+            </a>
+
         </div>
 
     </div>
 
     <div class="card">
-        <h2>Quick Actions</h2>
 
-        <a class="btn" href="/vehicle_check">Check Vehicle Price</a>
-        <a class="btn" href="/history">View Prediction History</a>
+        <h2>
+
+            <i class="fa-solid fa-circle-info"></i>
+
+            About the AI System
+
+        </h2>
+
+        <table>
+
+            <tr>
+                <th>Machine Learning Model</th>
+                <td>Random Forest Regressor</td>
+            </tr>
+
+            <tr>
+                <th>Prediction Type</th>
+                <td>Vehicle Price Estimation</td>
+            </tr>
+
+            <tr>
+                <th>Dataset</th>
+                <td>Sri Lankan Vehicle Listings</td>
+            </tr>
+
+            <tr>
+                <th>Analysis</th>
+                <td>Fair / Overpriced / Underpriced</td>
+            </tr>
+
+            <tr>
+                <th>Status</th>
+                <td style="color:#06B6D4;font-weight:bold;">
+                    ● Online
+                </td>
+            </tr>
+
+        </table>
+
     </div>
 
 </div>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>AI Training Complete</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="navbar">
+
+    <h2>Vehicle Price Fairness System</h2>
+
+</div>
+
+<div class="container">
+
+    <h1>AI Model Updated Successfully</h1>
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+
+            <h3>Total Records</h3>
+
+            <p>{{ total_records }}</p>
+
+        </div>
+
+        <div class="stat-card">
+
+            <h3>Vehicle Brands</h3>
+
+            <p>{{ total_brands }}</p>
+
+        </div>
+
+        <div class="stat-card">
+
+            <h3>Vehicle Models</h3>
+
+            <p>{{ total_models }}</p>
+
+        </div>
+
+        <div class="stat-card">
+
+            <h3>R² Score</h3>
+
+            <p>{{ r2 }}</p>
+
+        </div>
+
+        <div class="stat-card">
+
+            <h3>MAE</h3>
+
+            <p>{{ mae }}</p>
+
+        </div>
+
+        <div class="stat-card">
+
+            <h3>RMSE</h3>
+
+            <p>{{ rmse }}</p>
+
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Model Status</h2>
+
+        <p style="font-size:24px;color:#00ff88;">
+
+            🟢 ACTIVE
+
+        </p>
+
+        <p>
+
+            The uploaded dataset has been cleaned successfully and
+            the AI prediction model has been retrained.
+
+        </p>
+
+        <br>
+
+        <a class="btn"
+           href="/admin_dashboard">
+
+            Return to Dashboard
+
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

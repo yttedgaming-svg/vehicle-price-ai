@@ -1,108 +1,238 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Admin Dashboard</title>
+    <title>Admin Dashboard | Vehicle Price AI</title>
+
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
 </head>
 <body>
 
 <div class="navbar">
-    <h2>Vehicle Price Fairness System</h2>
+
+    <h2>
+        <i class="fa-solid fa-brain"></i>
+        Vehicle Price AI
+    </h2>
+
     <div>
-        <a href="/admin_dashboard">Dashboard</a>
-        <a href="/logout">Logout</a>
+
+        <a href="/admin_dashboard">
+            <i class="fa-solid fa-house"></i>
+            Dashboard
+        </a>
+
+        <a href="/logout">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Logout
+        </a>
+
     </div>
+
 </div>
 
 <div class="container">
+
 {% with messages = get_flashed_messages() %}
     {% if messages %}
         {% for message in messages %}
-            <div class="card"
-                 style="background:#0f5132;
-                        border:1px solid #198754;
-                        color:white;
-                        margin-bottom:20px;">
+
+            <div class="alert">
                 {{ message }}
             </div>
+
         {% endfor %}
     {% endif %}
 {% endwith %}
-    <h1>Admin Dashboard</h1>
 
-    <div class="stats-grid">
-        <div class="stat-card">
-            <h3>Total Users</h3>
-            <p>{{ total_users }}</p>
-        </div>
+<h1>
+    <i class="fa-solid fa-user-shield"></i>
+    Administration Dashboard
+</h1>
 
-        <div class="stat-card">
-            <h3>Total Checks</h3>
-            <p>{{ total_checks }}</p>
-        </div>
+<p>
 
-        <div class="stat-card">
-            <h3>Average Price</h3>
-            <p>Rs. {{ "{:,.0f}".format(avg_price) }}</p>
-        </div>
+Manage users, vehicle datasets and Artificial Intelligence
+model training from one place.
+
+</p>
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+
+        <i class="fa-solid fa-users fa-2x"></i>
+
+        <h3>Total Users</h3>
+
+        <p>{{ total_users }}</p>
+
     </div>
+
+    <div class="stat-card">
+
+        <i class="fa-solid fa-car fa-2x"></i>
+
+        <h3>Vehicle Checks</h3>
+
+        <p>{{ total_checks }}</p>
+
+    </div>
+
+    <div class="stat-card">
+
+        <i class="fa-solid fa-money-bill-wave fa-2x"></i>
+
+        <h3>Average Price</h3>
+
+        <p>
+
+            Rs. {{ "{:,.0f}".format(avg_price) }}
+
+        </p>
+
+    </div>
+
+    <div class="stat-card">
+
+        <i class="fa-solid fa-brain fa-2x"></i>
+
+        <h3>AI Status</h3>
+
+        <p>
+
+            Active
+
+        </p>
+
+    </div>
+
+</div>
 
 <div class="card">
 
-    <h2>Admin Controls</h2>
+    <h2>
+
+        <i class="fa-solid fa-bolt"></i>
+
+        Quick Actions
+
+    </h2>
 
     <a class="btn" href="/admin/checks">
+
+        <i class="fa-solid fa-car"></i>
+
         Vehicle Checks
+
     </a>
 
     <a class="btn" href="/admin/users">
+
+        <i class="fa-solid fa-users"></i>
+
         Manage Users
+
     </a>
 
     <a class="btn" href="/admin/analytics">
-        Analytics Dashboard
+
+        <i class="fa-solid fa-chart-column"></i>
+
+        Analytics
+
     </a>
 
 </div>
 
-    <br>
+<div class="card">
 
-    <div class="card">
+    <h2>
 
-        <h2>AI Dataset Management</h2>
+        <i class="fa-solid fa-database"></i>
 
-        <p>
-            Upload a new vehicle dataset (.csv or .xlsx). The system will automatically
-            replace the current dataset, clean the data, retrain the AI model,
-            and activate the new prediction model.
-        </p>
+        AI Dataset Management
 
-        <form
-            action="/upload_dataset"
-            method="POST"
-            enctype="multipart/form-data">
+    </h2>
 
-            <input
-                type="file"
-                name="dataset"
-                accept=".csv,.xlsx"
-                required>
+    <p>
 
-            <br><br>
+        Upload a new dataset to automatically clean the data,
+        retrain the Machine Learning model and activate the
+        latest AI prediction model.
 
-            <button type="submit">
-                Upload & Train AI Model
-            </button>
+    </p>
 
-        </form>
+    <form
+        action="/upload_dataset"
+        method="POST"
+        enctype="multipart/form-data">
 
-    </div>
+        <input
+            type="file"
+            name="dataset"
+            accept=".csv,.xlsx"
+            required>
 
-    <br>
+        <br><br>
 
-    <a class="btn" href="/logout">
-        Logout
-    </a>
+        <button type="submit">
+
+            <i class="fa-solid fa-upload"></i>
+
+            Upload & Train AI Model
+
+        </button>
+
+    </form>
+
+</div>
+
+<div class="card">
+
+    <h2>
+
+        <i class="fa-solid fa-circle-info"></i>
+
+        AI System Information
+
+    </h2>
+
+    <table>
+
+        <tr>
+            <th>Machine Learning Model</th>
+            <td>Random Forest Regressor</td>
+        </tr>
+
+        <tr>
+            <th>Prediction Type</th>
+            <td>Vehicle Price Estimation</td>
+        </tr>
+
+        <tr>
+            <th>Dataset</th>
+            <td>Sri Lankan Vehicle Listings</td>
+        </tr>
+
+        <tr>
+            <th>Status</th>
+            <td style="color:#06B6D4;font-weight:bold;">
+                ● Online
+            </td>
+        </tr>
+
+        <tr>
+            <th>Version</th>
+            <td>Version 1.0</td>
+        </tr>
+
+    </table>
+
+</div>
 
 </div>
 

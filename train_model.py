@@ -61,3 +61,17 @@ print("R2 Score:", r2)
 joblib.dump(model, "models/vehicle_price_model.pkl")
 
 print("Model saved successfully: models/vehicle_price_model.pkl")
+
+# Save training metrics
+metrics = {
+    "total_records": len(df),
+    "total_brands": df["Brand"].nunique(),
+    "total_models": df["Model"].nunique(),
+    "mae": round(mae, 2),
+    "rmse": round(rmse, 2),
+    "r2": round(r2, 4)
+}
+
+joblib.dump(metrics, "models/training_metrics.pkl")
+
+print("Training metrics saved successfully.")

@@ -1,5 +1,11 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
 
+html{
+
+    scroll-behavior:smooth;
+
+}
+
 :root {
     --bg: #0F172A;
     --card: rgba(255, 255, 255, 0.07);
@@ -23,6 +29,7 @@ body {
         var(--bg);
     color: var(--text);
     min-height: 100vh;
+    animation: fadePage .5s ease;
 }
 
 .container {
@@ -54,8 +61,18 @@ body {
     font-weight: 500;
 }
 
-.navbar a:hover {
-    color: var(--cyan);
+.navbar a{
+
+    transition:.3s;
+
+}
+
+.navbar a:hover{
+
+    color:var(--cyan);
+
+    transform:translateY(-2px);
+
 }
 
 .card, .stat-card {
@@ -66,6 +83,15 @@ body {
     padding: 32px;
     box-shadow: 0 25px 60px rgba(0,0,0,0.35);
     margin-bottom: 25px;
+
+    transition: transform .3s ease,
+            box-shadow .3s ease;
+}
+
+.card:hover,
+.stat-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 35px 70px rgba(0,0,0,0.45);
 }
 
 h1, h2, h3 {
@@ -93,6 +119,21 @@ input, select {
     border: 1px solid var(--card-border);
     background: rgba(255,255,255,0.08);
     color: var(--text);
+    transition: all 0.3s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+
+    outline: none;
+
+    transform: scale(1.01);
+
+    box-shadow: 0 0 15px rgba(13,110,253,0.3);
+
+    border-color: #0d6efd;
+
 }
 
 option {
@@ -100,8 +141,17 @@ option {
 }
 
 input:focus,
-select:focus {
-    outline: 2px solid var(--cyan);
+select:focus,
+textarea:focus{
+
+    outline:none;
+
+    border-color:var(--cyan);
+
+    transform:scale(1.01);
+
+    box-shadow:0 0 15px rgba(6,182,212,.3);
+
 }
 
 button, .btn {
@@ -115,7 +165,7 @@ button, .btn {
     display: inline-block;
     cursor: pointer;
     margin: 5px;
-    transition: 0.3s;
+    transition: all .3s ease;
 }
 
 button:hover, .btn:hover {
@@ -157,6 +207,35 @@ table {
     border-radius: 14px;
     overflow: hidden;
     margin-top: 15px;
+}
+
+table tbody tr {
+
+    transition: all 0.2s ease;
+
+}
+
+
+table tbody tr:hover {
+
+    background: rgba(6,182,212,.08);
+
+}
+
+table {
+
+    overflow: hidden;
+
+    border-radius: 12px;
+
+}
+
+th {
+
+    position: sticky;
+
+    top: 0;
+
 }
 
 th, td {
@@ -233,3 +312,132 @@ canvas {
 
 }
 
+.alert {
+    padding: 14px 18px;
+    margin-bottom: 18px;
+    border-left: 5px solid #e53935;
+    background: #fff5f5;
+    color: #b71c1c;
+    border-radius: 10px;
+    font-weight: 600;
+    animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===========================
+   Loading Screen
+=========================== */
+
+.loading-screen{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(255,255,255,0.95);
+
+    display:none;
+
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+
+    z-index:9999;
+}
+
+.loader{
+    width:70px;
+    height:70px;
+
+    border:8px solid #eeeeee;
+    border-top:8px solid #0d6efd;
+
+    border-radius:50%;
+
+    animation:spin 1s linear infinite;
+}
+
+.loading-screen h2{
+    margin-top:20px;
+    color:#0d6efd;
+}
+
+.loading-screen p{
+    color:#666;
+}
+
+@keyframes spin{
+
+    from{
+        transform:rotate(0deg);
+    }
+
+    to{
+        transform:rotate(360deg);
+    }
+
+}
+
+/* ===========================
+   Page Fade Animation
+=========================== */
+
+
+@keyframes fadePage{
+
+    from{
+        opacity:0;
+        transform:translateY(10px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#0F172A;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#06B6D4;
+
+    border-radius:20px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:#8B5CF6;
+
+}
+
+::selection{
+
+    background:#06B6D4;
+
+    color:white;
+
+}

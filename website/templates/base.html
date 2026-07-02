@@ -22,6 +22,40 @@
 <div class="container">
     {% block content %}{% endblock %}
 </div>
+<!-- Loading Screen -->
+<div id="loading-screen" class="loading-screen">
+    <div class="loader"></div>
+
+    <h2>Please Wait...</h2>
+
+    <p>Processing your request...</p>
+</div>
+
+<script>
+
+function showLoading(){
+
+    document.getElementById("loading-screen").style.display="flex";
+
+}
+
+document.addEventListener("DOMContentLoaded",function(){
+
+    const forms=document.querySelectorAll("form");
+
+    forms.forEach(function(form){
+
+        form.addEventListener("submit",function(){
+
+            showLoading();
+
+        });
+
+    });
+
+});
+
+</script>
 
 </body>
 </html>

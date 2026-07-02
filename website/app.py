@@ -1,3 +1,6 @@
+from functools import wraps
+import re
+import sys
 import tempfile
 import shutil
 import subprocess
@@ -14,7 +17,6 @@ from werkzeug.security import generate_password_hash
 from werkzeug.security import check_password_hash
 
 app = Flask(__name__)
-app.config["UPLOAD_FOLDER"] = "website/uploads"
 app.secret_key = "vehicle_project_secret_key"
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -24,11 +26,48 @@ DB_PATH = os.path.join(PROJECT_DIR, "vehicle_system.db")
 DATA_PATH = os.path.join(PROJECT_DIR, "data", "clean_vehicle_data.csv")
 MODEL_PATH = os.path.join(PROJECT_DIR, "models", "vehicle_price_model.pkl")
 
+# Your uploads folder is in the project root
+UPLOAD_FOLDER = os.path.join(PROJECT_DIR, "uploads")
+
+os.makedirs(UPLOAD_FOLDER, exist_ok=True)
+
+app.config["UPLOAD_FOLDER"] = UPLOAD_FOLDER
+
+os.makedirs(app.config["UPLOAD_FOLDER"], exist_ok=True)
+app.secret_key = "vehicle_project_secret_key"
+
+
+
 def get_db_connection():
     conn = sqlite3.connect(DB_PATH, timeout=10)
     conn.row_factory = sqlite3.Row
     return conn
 
+def login_required(f):
+    @wraps(f)
+    def decorated_function(*args, **kwargs):
+
+        if "user_id" not in session:
+            return redirect("/login")
+
+        return f(*args, **kwargs)
+
+    return decorated_function
+
+
+def admin_required(f):
+    @wraps(f)
+    def decorated_function(*args, **kwargs):
+
+        if "user_id" not in session:
+            return redirect("/login")
+
+        if session.get("role") != "admin":
+            return redirect("/customer_dashboard")
+
+        return f(*args, **kwargs)
+
+    return decorated_function
 
 def get_price_result(predicted_price, listed_price):
     difference = listed_price - predicted_price
@@ -69,6 +108,12 @@ def home():
 
 @app.route("/login", methods=["GET", "POST"])
 def login():
+    if "user_id" in session:
+
+        if session.get("role") == "admin":
+            return redirect("/admin_dashboard")
+
+        return redirect("/customer_dashboard")
     if request.method == "POST":
         email = request.form["email"]
         password = request.form["password"]
@@ -103,10 +148,42 @@ def register():
         full_name = request.form["full_name"]
         email = request.form["email"]
         password = request.form["password"]
+        # Password validation
+
+        if len(password) < 8:
+            flash("Password must be at least 8 characters long.")
+            return redirect("/register")
+
+        if not re.search(r"[A-Z]", password):
+            flash("Password must contain at least one uppercase letter.")
+            return redirect("/register")
+
+        if not re.search(r"[a-z]", password):
+            flash("Password must contain at least one lowercase letter.")
+            return redirect("/register")
+
+        if not re.search(r"\d", password):
+            flash("Password must contain at least one number.")
+            return redirect("/register")
+
+        if not re.search(r"[!@#$%^&*(),.?\":{}|<>]", password):
+            flash("Password must contain at least one special character.")
+            return redirect("/register")
 
         hashed_password = generate_password_hash(password)
 
         conn = get_db_connection()
+
+        # Check if email already exists
+        existing_user = conn.execute(
+            "SELECT * FROM users WHERE email = ?",
+            (email,)
+        ).fetchone()
+
+        if existing_user:
+            conn.close()
+            flash("This email is already registered.")
+            return redirect("/register")
 
         conn.execute("""
             INSERT INTO users
@@ -127,6 +204,7 @@ def register():
     return render_template("register.html")
 
 @app.route("/admin_dashboard")
+@admin_required
 def admin_dashboard():
     conn = get_db_connection()
 
@@ -156,6 +234,7 @@ def admin_dashboard():
 
 
 @app.route("/admin/checks")
+@admin_required
 def admin_checks():
 
     search = request.args.get("search", "")
@@ -192,6 +271,7 @@ def admin_checks():
 
 
 @app.route("/admin/users", methods=["GET", "POST"])
+@admin_required
 def admin_users():
 
     search = request.args.get("search", "")
@@ -225,6 +305,7 @@ def admin_users():
 
 
 @app.route("/admin/analytics")
+@admin_required
 def admin_analytics():
     conn = get_db_connection()
 
@@ -309,6 +390,7 @@ def admin_analytics():
 
 
 @app.route("/delete_user/<int:user_id>")
+@admin_required
 def delete_user(user_id):
 
     conn = get_db_connection()
@@ -333,6 +415,7 @@ def delete_user(user_id):
 
 
 @app.route("/delete_check/<int:check_id>")
+@admin_required
 def delete_check(check_id):
 
     conn = get_db_connection()
@@ -348,11 +431,13 @@ def delete_check(check_id):
     return redirect("/admin/checks")
 
 @app.route("/customer_dashboard")
+@login_required
 def customer_dashboard():
     return render_template("customer_dashboard.html")
 
 
 @app.route("/history")
+@login_required
 def history():
     conn = get_db_connection()
 
@@ -372,6 +457,7 @@ def history():
 
 
 @app.route("/vehicle_check", methods=["GET", "POST"])
+@login_required
 def vehicle_check():
     df = pd.read_csv(DATA_PATH)
     
@@ -473,6 +559,7 @@ def vehicle_check():
 
 
 @app.route("/upload_dataset", methods=["POST"])
+@admin_required
 def upload_dataset():
 
     if "dataset" not in request.files:
@@ -492,15 +579,37 @@ def upload_dataset():
         filename
     )
 
+    print(upload_path)
+    print(os.path.exists(app.config["UPLOAD_FOLDER"]))
+    print(app.config["UPLOAD_FOLDER"])
+    print(upload_path)
     file.save(upload_path)
 
     try:
 
-        # Read uploaded dataset
-        if filename.lower().endswith(".xlsx"):
-            df = pd.read_excel(upload_path)
-        else:
-            df = pd.read_csv(upload_path)
+        # Replace the project's raw dataset
+        raw_dataset_path = os.path.join(
+            PROJECT_DIR,
+            "data",
+            "raw_vehicle_data.csv.xlsx"
+        )
+
+        shutil.copy(upload_path, raw_dataset_path)
+
+        # Automatically clean the uploaded dataset
+        subprocess.run(
+            [sys.executable, os.path.join(PROJECT_DIR, "data_cleaning.py")],
+            check=True
+        )
+
+        # Read the cleaned dataset
+        clean_dataset_path = os.path.join(
+            PROJECT_DIR,
+            "data",
+            "clean_vehicle_data.csv"
+        )
+
+        df = pd.read_csv(clean_dataset_path)
 
         total_records = len(df)
         total_brands = df["Brand"].nunique()
@@ -508,8 +617,8 @@ def upload_dataset():
         duplicates = df.duplicated().sum()
         missing_values = df.isnull().sum().sum()
 
-        # Save uploaded file path in session
-        session["uploaded_dataset"] = upload_path
+        # Save cleaned dataset path in session
+        session["uploaded_dataset"] = clean_dataset_path
 
         return render_template(
             "dataset_validation.html",
@@ -524,12 +633,87 @@ def upload_dataset():
 
         flash(f"Dataset validation failed: {e}")
         return redirect("/admin_dashboard")
+    
+
+@app.route("/train_uploaded_dataset", methods=["POST"])
+@admin_required
+def train_uploaded_dataset():
+
+    try:
+
+        upload_path = session.get("uploaded_dataset")
+
+        if not upload_path:
+            flash("No uploaded dataset found.")
+            return redirect("/admin_dashboard")
+
+        # Replace the existing raw dataset
+        raw_dataset_path = os.path.join(
+            PROJECT_DIR,
+            "data",
+            "raw_vehicle_data.csv.xlsx"
+        )
+
+        shutil.copy(upload_path, raw_dataset_path)
+
+
+        # Retrain AI model
+        subprocess.run(
+            [sys.executable, os.path.join(PROJECT_DIR, "train_model.py")],
+            check=True
+        )
+
+        # Load training metrics
+        metrics = joblib.load(
+            os.path.join(
+                PROJECT_DIR,
+                "models",
+                "training_metrics.pkl"
+            )
+        )
+
+        # Remove uploaded dataset from session
+        session.pop("uploaded_dataset", None)
+
+        # Show training summary page
+        return render_template(
+            "training_complete.html",
+
+            total_records=metrics["total_records"],
+            total_brands=metrics["total_brands"],
+            total_models=metrics["total_models"],
+
+            mae=f"{metrics['mae']:,.0f}",
+            rmse=f"{metrics['rmse']:,.0f}",
+            r2=metrics["r2"]
+        )
+
+    except Exception as e:
+
+        flash(f"❌ Training failed: {e}")
+
+        return redirect("/admin_dashboard")
+
 
 @app.route("/logout")
 def logout():
-    session.clear()
-    return redirect("/login")
 
+    session.clear()
+
+    response = redirect("/login")
+
+    response.headers["Cache-Control"] = "no-store"
+
+    return response
+
+@app.after_request
+def add_header(response):
+
+    response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
+    response.headers["Pragma"] = "no-cache"
+    response.headers["Expires"] = "0"
+
+    return response
 
 if __name__ == "__main__":
     app.run(debug=True)

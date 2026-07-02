@@ -10,6 +10,17 @@
 
     <div class="card" style="max-width: 520px; margin: 60px auto; text-align: center;">
 
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
         <h1>Vehicle Price AI</h1>
 
         <p>
