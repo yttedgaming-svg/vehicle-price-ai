@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <title>
+        Candidate Model Review | Vehicle Price AI
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+
+<div class="navbar">
+
+    <h2>
+        Vehicle Price AI
+    </h2>
+
+    <div>
+
+        <a href="/admin_dashboard">
+            Dashboard
+        </a>
+
+        <a href="/logout">
+            Logout
+        </a>
+
+    </div>
+
+</div>
+
+
+<div class="container">
+
+
+    <div class="card">
+
+        <h1>
+            Candidate Model Review
+        </h1>
+
+        <p>
+            Review the performance of the newly trained
+            candidate model before replacing the currently
+            active AI model.
+        </p>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>
+            Current Model vs Candidate Model
+        </h2>
+
+
+        <table>
+
+
+            <tr>
+
+                <th>
+                    Metric
+                </th>
+
+                <th>
+                    Current Model
+                </th>
+
+                <th>
+                    Candidate Model
+                </th>
+
+            </tr>
+
+
+            <tr>
+
+                <td>
+                    Total Records
+                </td>
+
+                <td>
+                    {{ current.get("total_records", "N/A") }}
+                </td>
+
+                <td>
+                    {{ candidate.get("total_records", "N/A") }}
+                </td>
+
+            </tr>
+
+
+            <tr>
+
+                <td>
+                    Training Records
+                </td>
+
+                <td>
+                    {{ current.get("training_records", "N/A") }}
+                </td>
+
+                <td>
+                    {{ candidate.get("training_records", "N/A") }}
+                </td>
+
+            </tr>
+
+
+            <tr>
+
+                <td>
+                    Testing Records
+                </td>
+
+                <td>
+                    {{ current.get("testing_records", "N/A") }}
+                </td>
+
+                <td>
+                    {{ candidate.get("testing_records", "N/A") }}
+                </td>
+
+            </tr>
+
+
+            <tr>
+
+                <td>
+                    MAE
+                </td>
+
+                <td>
+
+                    {% if current.get("mae") %}
+
+                        Rs.
+                        {{
+                            "{:,.0f}".format(
+                                current.get("mae")
+                            )
+                        }}
+
+                    {% else %}
+
+                        N/A
+
+                    {% endif %}
+
+                </td>
+
+                <td>
+
+                    Rs.
+                    {{
+                        "{:,.0f}".format(
+                            candidate.get("mae")
+                        )
+                    }}
+
+                </td>
+
+            </tr>
+
+
+            <tr>
+
+                <td>
+                    RMSE
+                </td>
+
+                <td>
+
+                    {% if current.get("rmse") %}
+
+                        Rs.
+                        {{
+                            "{:,.0f}".format(
+                                current.get("rmse")
+                            )
+                        }}
+
+                    {% else %}
+
+                        N/A
+
+                    {% endif %}
+
+                </td>
+
+                <td>
+
+                    Rs.
+                    {{
+                        "{:,.0f}".format(
+                            candidate.get("rmse")
+                        )
+                    }}
+
+                </td>
+
+            </tr>
+
+
+            <tr>
+
+                <td>
+                    R²
+                </td>
+
+                <td>
+                    {{ current.get("r2", "N/A") }}
+                </td>
+
+                <td>
+                    {{ candidate.get("r2", "N/A") }}
+                </td>
+
+            </tr>
+
+
+            <tr>
+
+                <td>
+                    Brands
+                </td>
+
+                <td>
+                    {{ current.get("total_brands", "N/A") }}
+                </td>
+
+                <td>
+                    {{ candidate.get("total_brands", "N/A") }}
+                </td>
+
+            </tr>
+
+
+            <tr>
+
+                <td>
+                    Models
+                </td>
+
+                <td>
+                    {{ current.get("total_models", "N/A") }}
+                </td>
+
+                <td>
+                    {{ candidate.get("total_models", "N/A") }}
+                </td>
+
+            </tr>
+
+
+            <tr>
+
+                <td>
+                    Locations
+                </td>
+
+                <td>
+                    {{ current.get("total_locations", "N/A") }}
+                </td>
+
+                <td>
+                    {{ candidate.get("total_locations", "N/A") }}
+                </td>
+
+            </tr>
+
+
+            <tr>
+
+                <td>
+                    Training Time
+                </td>
+
+                <td>
+                    {{ current.get("trained_at", "N/A") }}
+                </td>
+
+                <td>
+                    {{ candidate.get("trained_at", "N/A") }}
+                </td>
+
+            </tr>
+
+
+        </table>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>
+            Administrative Decision
+        </h2>
+
+        <p>
+            Activating the candidate will replace the active
+            dataset, Machine Learning model and training
+            metrics. The current active files will first be
+            backed up automatically.
+        </p>
+
+
+        <br>
+
+
+        <form
+            method="POST"
+            action="/activate_candidate_model"
+            style="display:inline;"
+        >
+
+            <button type="submit">
+                Activate Candidate Model
+            </button>
+
+        </form>
+
+
+        <form
+            method="POST"
+            action="/reject_candidate_model"
+            style="display:inline;"
+        >
+
+            <button type="submit">
+                Reject Candidate
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <div class="card">
+
+        <h3>
+            Important
+        </h3>
+
+        <p>
+            A candidate model should not be considered better
+            solely because one performance metric improves.
+            Dataset size, market coverage, prediction error
+            and model stability should all be reviewed before
+            activation.
+        </p>
+
+    </div>
+
+
+</div>
+
+
+</body>
+
+</html>

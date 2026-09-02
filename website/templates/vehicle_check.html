@@ -16,7 +16,21 @@
 </div>
 
 <div class="container">
+{% with messages = get_flashed_messages() %}
 
+    {% if messages %}
+
+        {% for message in messages %}
+
+            <div class="alert">
+                {{ message }}
+            </div>
+
+        {% endfor %}
+
+    {% endif %}
+
+{% endwith %}
     <div class="card">
 
         <h1>Vehicle Price Analysis</h1>
@@ -46,12 +60,24 @@
 
                 <div>
                     <label>Manufactured Year</label>
-                    <input type="number" name="year" min="1990" max="2026" required>
+                    <input
+                        type="number"
+                        name="year"
+                        min="1970"
+                        max="2026"
+                        required
+                    >
                 </div>
 
                 <div>
                     <label>Mileage (km)</label>
-                    <input type="number" name="mileage" min="0" required>
+                    <input
+                        type="number"
+                        name="mileage"
+                        min="0"
+                        max="1000000"
+                        required
+                    >
                 </div>
 
                 <div>
@@ -65,7 +91,13 @@
 
                 <div>
                     <label>Listed Price (Rs.)</label>
-                    <input type="number" name="listed_price" min="0" required>
+                    <input
+                        type="number"
+                        name="listed_price"
+                        min="500000"
+                        max="250000000"
+                        required
+                    >
                 </div>
 
             </div>
@@ -86,27 +118,45 @@
 
 </div>
 
+<script id="brand-models-data" type="application/json">
+    {{ brand_models | tojson }}
+</script>
+
 <script>
-const brandModels = {{ brand_models | tojson }};
+const brandModels = JSON.parse(
+    document.getElementById("brand-models-data").textContent
+);
 
 const brandSelect = document.getElementById("brand");
 const modelSelect = document.getElementById("model");
 
 function updateModels() {
+
     const selectedBrand = brandSelect.value;
-    const models = brandModels[selectedBrand] || [];
+
+    const models =
+        brandModels[selectedBrand] || [];
 
     modelSelect.innerHTML = "";
 
     models.forEach(function(model) {
-        const option = document.createElement("option");
+
+        const option =
+            document.createElement("option");
+
         option.value = model;
+
         option.textContent = model;
+
         modelSelect.appendChild(option);
     });
 }
 
-brandSelect.addEventListener("change", updateModels);
+brandSelect.addEventListener(
+    "change",
+    updateModels
+);
+
 updateModels();
 </script>
 

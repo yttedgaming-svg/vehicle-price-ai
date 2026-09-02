@@ -77,11 +77,18 @@
 
                 <td>
                     {% if user["role"] != "admin" %}
-                        <a class="btn"
-                           href="/delete_user/{{ user['user_id'] }}"
-                           onclick="return confirm('Delete this user?')">
-                            Delete
-                        </a>
+
+                        <form method="POST"
+                            action="/delete_user/{{ user['user_id'] }}"
+                            style="display:inline;"
+                            onsubmit="return confirm('Delete this user?')">
+
+                            <button type="submit" class="btn">
+                                Delete
+                            </button>
+
+                        </form>
+
                     {% else %}
                         <span style="color:#94A3B8;">Protected</span>
                     {% endif %}

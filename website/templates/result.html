@@ -1,147 +1,588 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Vehicle Valuation Report | Vehicle Price AI</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <title>
+        Vehicle Valuation Report | Vehicle Price AI
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
 </head>
+
 <body>
 
+
+<!-- ===================================================== -->
+<!-- NAVIGATION -->
+<!-- ===================================================== -->
+
 <div class="navbar">
-    <h2>Vehicle Price AI</h2>
+
+    <h2>
+        Vehicle Price AI
+    </h2>
+
     <div>
-        <a href="/customer_dashboard">Dashboard</a>
-        <a href="/history">History</a>
-        <a href="/logout">Logout</a>
+
+        <a href="/customer_dashboard">
+            Dashboard
+        </a>
+
+        <a href="/history">
+            History
+        </a>
+
+        <a href="/logout">
+            Logout
+        </a>
+
     </div>
+
 </div>
+
 
 <div class="container">
 
-    <div class="card" style="text-align:center;">
 
-        <h1>Vehicle Valuation Report</h1>
+    <!-- ================================================= -->
+    <!-- REPORT HEADER -->
+    <!-- ================================================= -->
+
+    <div
+        class="card"
+        style="text-align:center;"
+    >
+
+        <h1>
+            Vehicle Valuation Report
+        </h1>
 
         <p>
-            AI-powered price comparison based on historical vehicle market data.
+            AI-assisted vehicle price analysis based on
+            historical Sri Lankan vehicle listing data.
         </p>
 
         <br>
 
+
+        <!-- ============================================= -->
+        <!-- FAIR PRICE -->
+        <!-- ============================================= -->
+
         {% if result == "Fair Price" %}
-            <div class="stat-card" style="border-color:#00ff88;">
-                <h2 style="color:#00ff88;">✓ FAIR PRICE</h2>
+
+            <div
+                class="stat-card"
+                style="border-color:#00ff88;"
+            >
+
+                <h2 style="color:#00ff88;">
+                    ✓ FAIR PRICE
+                </h2>
+
                 <p style="font-size:34px;">
-                    Rs. {{ "{:,.0f}".format(predicted_price) }}
+
+                    Rs.
+                    {{ "{:,.0f}".format(predicted_price) }}
+
                 </p>
+
+                <small>
+                    AI-Estimated Market Price
+                </small>
+
             </div>
+
+
+        <!-- ============================================= -->
+        <!-- OVERPRICED -->
+        <!-- ============================================= -->
 
         {% elif result == "Overpriced" %}
-            <div class="stat-card" style="border-color:#ff4d4d;">
-                <h2 style="color:#ff4d4d;">✗ OVERPRICED</h2>
+
+            <div
+                class="stat-card"
+                style="border-color:#ff4d4d;"
+            >
+
+                <h2 style="color:#ff4d4d;">
+                    ✗ OVERPRICED
+                </h2>
+
                 <p style="font-size:34px;">
-                    Rs. {{ "{:,.0f}".format(predicted_price) }}
+
+                    Rs.
+                    {{ "{:,.0f}".format(predicted_price) }}
+
                 </p>
+
+                <small>
+                    AI-Estimated Market Price
+                </small>
+
             </div>
 
+
+        <!-- ============================================= -->
+        <!-- UNDERPRICED -->
+        <!-- ============================================= -->
+
         {% else %}
-            <div class="stat-card" style="border-color:#ffb347;">
-                <h2 style="color:#ffb347;">↓ UNDERPRICED</h2>
+
+            <div
+                class="stat-card"
+                style="border-color:#ffb347;"
+            >
+
+                <h2 style="color:#ffb347;">
+                    ↓ UNDERPRICED
+                </h2>
+
                 <p style="font-size:34px;">
-                    Rs. {{ "{:,.0f}".format(predicted_price) }}
+
+                    Rs.
+                    {{ "{:,.0f}".format(predicted_price) }}
+
                 </p>
+
+                <small>
+                    AI-Estimated Market Price
+                </small>
+
             </div>
+
         {% endif %}
 
     </div>
 
+
+    <!-- ================================================= -->
+    <!-- PRICE SUMMARY -->
+    <!-- ================================================= -->
+
     <div class="stats-grid">
 
-        <div class="stat-card">
-            <h3>Listed Price</h3>
-            <p>Rs. {{ "{:,.0f}".format(listed_price) }}</p>
-        </div>
 
         <div class="stat-card">
-            <h3>Price Difference</h3>
-            <p>Rs. {{ "{:,.0f}".format(abs_difference) }}</p>
+
+            <h3>
+                Listed Price
+            </h3>
+
+            <p>
+                Rs.
+                {{ "{:,.0f}".format(listed_price) }}
+            </p>
+
         </div>
 
+
         <div class="stat-card">
-            <h3>Difference</h3>
-            <p>{{ difference_percentage }}%</p>
+
+            <h3>
+                AI Predicted Price
+            </h3>
+
+            <p>
+                Rs.
+                {{ "{:,.0f}".format(predicted_price) }}
+            </p>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <h3>
+                Price Difference
+            </h3>
+
+            <p>
+
+                {% if difference > 0 %}
+                    +
+                {% endif %}
+
+                Rs.
+                {{ "{:,.0f}".format(difference) }}
+
+            </p>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <h3>
+                Percentage Difference
+            </h3>
+
+            <p>
+
+                {% if difference_percentage > 0 %}
+                    +
+                {% endif %}
+
+                {{ difference_percentage }}%
+
+            </p>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- FAIR PRICE RANGE -->
+    <!-- ================================================= -->
+
+    <div class="card">
+
+        <h2>
+            AI Fair Price Range
+        </h2>
+
+        <p>
+            Based on the prediction model and its observed
+            error tolerance for this price range, the
+            estimated fair-price interval is:
+        </p>
+
+        <br>
+
+        <div class="stats-grid">
+
+
+            <div class="stat-card">
+
+                <h3>
+                    Lower Fair Boundary
+                </h3>
+
+                <p>
+
+                    Rs.
+                    {{
+                        "{:,.0f}".format(
+                            predicted_price
+                            -
+                            fairness_tolerance
+                        )
+                    }}
+
+                </p>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <h3>
+                    Upper Fair Boundary
+                </h3>
+
+                <p>
+
+                    Rs.
+                    {{
+                        "{:,.0f}".format(
+                            predicted_price
+                            +
+                            fairness_tolerance
+                        )
+                    }}
+
+                </p>
+
+            </div>
+
+
         </div>
 
     </div>
 
+
+    <!-- ================================================= -->
+    <!-- VEHICLE DETAILS -->
+    <!-- ================================================= -->
+
     <div class="card">
 
-        <h2>Vehicle Details</h2>
+        <h2>
+            Vehicle Details
+        </h2>
 
         <table>
-            <tr>
-                <th>Brand</th>
-                <td>{{ brand }}</td>
-            </tr>
 
             <tr>
-                <th>Model</th>
-                <td>{{ model }}</td>
+
+                <th>
+                    Brand
+                </th>
+
+                <td>
+                    {{ brand }}
+                </td>
+
             </tr>
 
-            <tr>
-                <th>Manufactured Year</th>
-                <td>{{ year }}</td>
-            </tr>
 
             <tr>
-                <th>Mileage</th>
-                <td>{{ mileage }} km</td>
+
+                <th>
+                    Model
+                </th>
+
+                <td>
+                    {{ model }}
+                </td>
+
             </tr>
 
+
             <tr>
-                <th>Location</th>
-                <td>{{ location }}</td>
+
+                <th>
+                    Manufactured Year
+                </th>
+
+                <td>
+                    {{ year }}
+                </td>
+
             </tr>
+
+
+            <tr>
+
+                <th>
+                    Mileage
+                </th>
+
+                <td>
+                    {{ "{:,.0f}".format(mileage) }} km
+                </td>
+
+            </tr>
+
+
+            <tr>
+
+                <th>
+                    Location
+                </th>
+
+                <td>
+                    {{ location }}
+                </td>
+
+            </tr>
+
         </table>
 
     </div>
 
-    <div class="card" style="text-align:center;">
 
-        <h2>Price Decision Summary</h2>
+    <!-- ================================================= -->
+    <!-- DECISION EXPLANATION -->
+    <!-- ================================================= -->
+
+    <div class="card">
+
+        <h2>
+            Pricing Fairness Explanation
+        </h2>
+
 
         {% if result == "Fair Price" %}
+
             <p>
-                The listed price is close to the predicted fair market value.
-                This vehicle appears to be reasonably priced.
+
+                The listed price differs from the
+                AI-estimated price by
+
+                <strong>
+                    Rs.
+                    {{ "{:,.0f}".format(abs_difference) }}
+                </strong>
+
+                ({{ difference_percentage|abs }}%).
+
+                This difference remains within the
+                model's observed error tolerance for
+                this price range.
+
+                Therefore, the vehicle is classified as
+
+                <strong>
+                    Fair Price
+                </strong>.
+
             </p>
+
 
         {% elif result == "Overpriced" %}
+
             <p>
-                The listed price is higher than the predicted fair market value.
-                The vehicle may be overpriced compared with similar market records.
+
+                The listed price is
+
+                <strong>
+                    Rs.
+                    {{ "{:,.0f}".format(abs_difference) }}
+                </strong>
+
+                ({{ difference_percentage|abs }}%)
+
+                above the AI-estimated market price.
+
+                This difference exceeds the model's
+                observed error tolerance for this
+                price range.
+
+                Therefore, the vehicle is classified as
+
+                <strong>
+                    Overpriced
+                </strong>.
+
             </p>
 
+
         {% else %}
+
             <p>
-                The listed price is lower than the predicted fair market value.
-                The vehicle may be underpriced compared with similar market records.
+
+                The listed price is
+
+                <strong>
+                    Rs.
+                    {{ "{:,.0f}".format(abs_difference) }}
+                </strong>
+
+                ({{ difference_percentage|abs }}%)
+
+                below the AI-estimated market price.
+
+                This difference exceeds the model's
+                observed error tolerance for this
+                price range.
+
+                Therefore, the vehicle is classified as
+
+                <strong>
+                    Underpriced
+                </strong>.
+
             </p>
+
         {% endif %}
+
 
         <br>
 
-        <a class="btn" href="/vehicle_check">
+
+        <p>
+
+            <strong>
+                Model Error Tolerance Used:
+            </strong>
+
+            ± Rs.
+            {{ "{:,.0f}".format(fairness_tolerance) }}
+
+        </p>
+
+
+        <p>
+
+            This tolerance is derived from the
+            Random Forest model's observed Mean Absolute
+            Error for vehicles within the relevant
+            predicted-price band.
+
+        </p>
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- INTERPRETATION / DISCLAIMER -->
+    <!-- ================================================= -->
+
+    <div class="card">
+
+        <h2>
+            Important Interpretation
+        </h2>
+
+        <p>
+
+            This result is an AI-assisted estimate based
+            on historical advertised vehicle prices.
+
+            It is designed to support consumer
+            decision-making and should not be interpreted
+            as a guaranteed selling price or professional
+            vehicle valuation.
+
+        </p>
+
+        <br>
+
+        <p>
+
+            Factors not represented in the current model,
+            such as mechanical condition, accident history,
+            service history, modifications and individual
+            seller circumstances, may also influence the
+            actual market value of a vehicle.
+
+        </p>
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- ACTIONS -->
+    <!-- ================================================= -->
+
+    <div
+        class="card"
+        style="text-align:center;"
+    >
+
+        <a
+            class="btn"
+            href="/vehicle_check"
+        >
             Analyze Another Vehicle
         </a>
 
-        <a class="btn" href="/customer_dashboard">
+        <a
+            class="btn"
+            href="/history"
+        >
+            View Prediction History
+        </a>
+
+        <a
+            class="btn"
+            href="/customer_dashboard"
+        >
             Dashboard
         </a>
 
     </div>
 
+
 </div>
+
 
 </body>
 </html>

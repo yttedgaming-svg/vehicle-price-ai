@@ -3,12 +3,18 @@
 <head>
     <title>Admin Dashboard | Vehicle Price AI</title>
 
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
 
-    <link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
 
 </head>
+
 <body>
 
 <div class="navbar">
@@ -34,10 +40,14 @@
 
 </div>
 
+
 <div class="container">
 
+
 {% with messages = get_flashed_messages() %}
+
     {% if messages %}
+
         {% for message in messages %}
 
             <div class="alert">
@@ -45,22 +55,32 @@
             </div>
 
         {% endfor %}
+
     {% endif %}
+
 {% endwith %}
+
 
 <h1>
     <i class="fa-solid fa-user-shield"></i>
     Administration Dashboard
 </h1>
 
+
 <p>
 
-Manage users, vehicle datasets and Artificial Intelligence
-model training from one place.
+Manage users, vehicle datasets, Artificial Intelligence model
+performance and Machine Learning model training from one place.
 
 </p>
 
+
+<!-- ========================================================= -->
+<!-- GENERAL SYSTEM STATISTICS -->
+<!-- ========================================================= -->
+
 <div class="stats-grid">
+
 
     <div class="stat-card">
 
@@ -68,9 +88,12 @@ model training from one place.
 
         <h3>Total Users</h3>
 
-        <p>{{ total_users }}</p>
+        <p>
+            {{ total_users }}
+        </p>
 
     </div>
+
 
     <div class="stat-card">
 
@@ -78,23 +101,25 @@ model training from one place.
 
         <h3>Vehicle Checks</h3>
 
-        <p>{{ total_checks }}</p>
+        <p>
+            {{ total_checks }}
+        </p>
 
     </div>
+
 
     <div class="stat-card">
 
         <i class="fa-solid fa-money-bill-wave fa-2x"></i>
 
-        <h3>Average Price</h3>
+        <h3>Average Listed Price</h3>
 
         <p>
-
             Rs. {{ "{:,.0f}".format(avg_price) }}
-
         </p>
 
     </div>
+
 
     <div class="stat-card">
 
@@ -103,14 +128,18 @@ model training from one place.
         <h3>AI Status</h3>
 
         <p>
-
             Active
-
         </p>
 
     </div>
 
+
 </div>
+
+
+<!-- ========================================================= -->
+<!-- QUICK ACTIONS -->
+<!-- ========================================================= -->
 
 <div class="card">
 
@@ -122,6 +151,7 @@ model training from one place.
 
     </h2>
 
+
     <a class="btn" href="/admin/checks">
 
         <i class="fa-solid fa-car"></i>
@@ -129,6 +159,7 @@ model training from one place.
         Vehicle Checks
 
     </a>
+
 
     <a class="btn" href="/admin/users">
 
@@ -138,6 +169,7 @@ model training from one place.
 
     </a>
 
+
     <a class="btn" href="/admin/analytics">
 
         <i class="fa-solid fa-chart-column"></i>
@@ -146,7 +178,530 @@ model training from one place.
 
     </a>
 
+
 </div>
+
+
+<!-- ========================================================= -->
+<!-- ACTIVE MODEL PERFORMANCE -->
+<!-- ========================================================= -->
+
+<div class="card">
+
+    <h2>
+
+        <i class="fa-solid fa-chart-line"></i>
+
+        Active AI Model Performance
+
+    </h2>
+
+
+    <p>
+
+        The following values represent the evaluation results of the
+        currently active Machine Learning model.
+
+    </p>
+
+
+    {% if metrics %}
+
+
+    <div class="stats-grid">
+
+
+        <div class="stat-card">
+
+            <i class="fa-solid fa-database fa-2x"></i>
+
+            <h3>Dataset Records</h3>
+
+            <p>
+
+                {{ metrics.get("total_records", "N/A") }}
+
+            </p>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <i class="fa-solid fa-graduation-cap fa-2x"></i>
+
+            <h3>Training Records</h3>
+
+            <p>
+
+                {{ metrics.get("training_records", "N/A") }}
+
+            </p>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <i class="fa-solid fa-vial fa-2x"></i>
+
+            <h3>Testing Records</h3>
+
+            <p>
+
+                {{ metrics.get("testing_records", "N/A") }}
+
+            </p>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <i class="fa-solid fa-square-root-variable fa-2x"></i>
+
+            <h3>R² Score</h3>
+
+            <p>
+
+                {% if metrics.get("r2") is not none %}
+
+                    {{ "%.4f"|format(metrics.get("r2")) }}
+
+                {% else %}
+
+                    N/A
+
+                {% endif %}
+
+            </p>
+
+        </div>
+
+
+    </div>
+
+
+    <br>
+
+
+    <table>
+
+        <tr>
+
+            <th>
+                Evaluation Metric
+            </th>
+
+            <th>
+                Active Model Result
+            </th>
+
+            <th>
+                Meaning
+            </th>
+
+        </tr>
+
+
+        <tr>
+
+            <td>
+                Mean Absolute Error (MAE)
+            </td>
+
+            <td>
+
+                {% if metrics.get("mae") is not none %}
+
+                    Rs.
+                    {{ "{:,.0f}".format(metrics.get("mae")) }}
+
+                {% else %}
+
+                    N/A
+
+                {% endif %}
+
+            </td>
+
+            <td>
+
+                Average absolute difference between predicted
+                and actual vehicle prices in the test dataset.
+
+            </td>
+
+        </tr>
+
+
+        <tr>
+
+            <td>
+                Root Mean Squared Error (RMSE)
+            </td>
+
+            <td>
+
+                {% if metrics.get("rmse") is not none %}
+
+                    Rs.
+                    {{ "{:,.0f}".format(metrics.get("rmse")) }}
+
+                {% else %}
+
+                    N/A
+
+                {% endif %}
+
+            </td>
+
+            <td>
+
+                Measures prediction error while giving greater
+                influence to larger prediction errors.
+
+            </td>
+
+        </tr>
+
+
+        <tr>
+
+            <td>
+                R² Coefficient of Determination
+            </td>
+
+            <td>
+
+                {% if metrics.get("r2") is not none %}
+
+                    {{ "%.4f"|format(metrics.get("r2")) }}
+
+                {% else %}
+
+                    N/A
+
+                {% endif %}
+
+            </td>
+
+            <td>
+
+                Indicates how much variation in vehicle prices
+                is explained by the regression model.
+
+            </td>
+
+        </tr>
+
+
+    </table>
+
+
+    <br>
+
+
+    <h3>
+
+        <i class="fa-solid fa-car-side"></i>
+
+        Dataset Coverage
+
+    </h3>
+
+
+    <table>
+
+
+        <tr>
+
+            <th>
+                Vehicle Brands
+            </th>
+
+            <td>
+
+                {{ metrics.get("total_brands", "N/A") }}
+
+            </td>
+
+        </tr>
+
+
+        <tr>
+
+            <th>
+                Vehicle Models
+            </th>
+
+            <td>
+
+                {{ metrics.get("total_models", "N/A") }}
+
+            </td>
+
+        </tr>
+
+
+        <tr>
+
+            <th>
+                Locations
+            </th>
+
+            <td>
+
+                {{ metrics.get("total_locations", "N/A") }}
+
+            </td>
+
+        </tr>
+
+
+        <tr>
+
+            <th>
+                Model
+            </th>
+
+            <td>
+
+                {{ metrics.get(
+                    "model_name",
+                    "Random Forest Regression"
+                ) }}
+
+            </td>
+
+        </tr>
+
+
+        <tr>
+
+            <th>
+                Last Training Time
+            </th>
+
+            <td>
+
+                {{ metrics.get(
+                    "trained_at",
+                    "Not recorded"
+                ) }}
+
+            </td>
+
+        </tr>
+
+
+    </table>
+
+
+    {% else %}
+
+
+        <div class="alert">
+
+            Active model performance metrics could not be loaded.
+
+        </div>
+
+
+    {% endif %}
+
+
+</div>
+
+
+<!-- ========================================================= -->
+<!-- FAIRNESS EVALUATION -->
+<!-- ========================================================= -->
+
+<div class="card">
+
+    <h2>
+
+        <i class="fa-solid fa-scale-balanced"></i>
+
+        Pricing Fairness Evaluation Thresholds
+
+    </h2>
+
+
+    <p>
+
+        Pricing fairness is evaluated using model-error-based
+        tolerance thresholds derived from the observed Mean Absolute
+        Error within different predicted-price ranges.
+
+    </p>
+
+
+    <table>
+
+
+        <tr>
+
+            <th>
+                Predicted Price Band
+            </th>
+
+            <th>
+                Fairness Tolerance
+            </th>
+
+            <th>
+                Test Records
+            </th>
+
+        </tr>
+
+
+        <tr>
+
+            <td>
+                Below Rs. 5,000,000
+            </td>
+
+            <td>
+
+                {% if below_5m.get("tolerance_lkr") is not none %}
+
+                    ± Rs.
+                    {{ "{:,.0f}".format(
+                        below_5m.get("tolerance_lkr")
+                    ) }}
+
+                {% else %}
+
+                    N/A
+
+                {% endif %}
+
+            </td>
+
+            <td>
+
+                {{ below_5m.get(
+                    "test_records",
+                    "N/A"
+                ) }}
+
+            </td>
+
+        </tr>
+
+
+        <tr>
+
+            <td>
+                Rs. 5,000,000 – Rs. 20,000,000
+            </td>
+
+            <td>
+
+                {% if middle_band.get("tolerance_lkr") is not none %}
+
+                    ± Rs.
+                    {{ "{:,.0f}".format(
+                        middle_band.get("tolerance_lkr")
+                    ) }}
+
+                {% else %}
+
+                    N/A
+
+                {% endif %}
+
+            </td>
+
+            <td>
+
+                {{ middle_band.get(
+                    "test_records",
+                    "N/A"
+                ) }}
+
+            </td>
+
+        </tr>
+
+
+        <tr>
+
+            <td>
+                Rs. 20,000,000 and Above
+            </td>
+
+            <td>
+
+                {% if above_20m.get("tolerance_lkr") is not none %}
+
+                    ± Rs.
+                    {{ "{:,.0f}".format(
+                        above_20m.get("tolerance_lkr")
+                    ) }}
+
+                {% else %}
+
+                    N/A
+
+                {% endif %}
+
+            </td>
+
+            <td>
+
+                {{ above_20m.get(
+                    "test_records",
+                    "N/A"
+                ) }}
+
+            </td>
+
+        </tr>
+
+
+    </table>
+
+
+    <br>
+
+
+    <p>
+
+        <strong>Classification Method:</strong>
+
+        When the listed price remains within the relevant model-error
+        tolerance around the AI-predicted price, the listing is
+        classified as <strong>Fair Price</strong>.
+
+        A listed price above the upper tolerance boundary is
+        classified as <strong>Overpriced</strong>, while a listed
+        price below the lower boundary is classified as
+        <strong>Underpriced</strong>.
+
+    </p>
+
+
+    <p>
+
+        <strong>Research Interpretation:</strong>
+
+        These thresholds should be interpreted as a model-based
+        decision-support mechanism rather than an absolute economic
+        definition of vehicle pricing fairness.
+
+    </p>
+
+
+</div>
+
+
+<!-- ========================================================= -->
+<!-- AI DATASET MANAGEMENT -->
+<!-- ========================================================= -->
 
 <div class="card">
 
@@ -158,38 +713,53 @@ model training from one place.
 
     </h2>
 
+
     <p>
 
-        Upload a new dataset to automatically clean the data,
-        retrain the Machine Learning model and activate the
-        latest AI prediction model.
+        Upload a new vehicle-market dataset for validation and
+        preprocessing. The uploaded dataset is trained as a candidate
+        model and must be reviewed before it replaces the currently
+        active Machine Learning model.
 
     </p>
+
 
     <form
         action="/upload_dataset"
         method="POST"
-        enctype="multipart/form-data">
+        enctype="multipart/form-data"
+    >
+
 
         <input
             type="file"
             name="dataset"
-            accept=".csv,.xlsx"
-            required>
+            accept=".csv,.xlsx,.xls"
+            required
+        >
+
 
         <br><br>
+
 
         <button type="submit">
 
             <i class="fa-solid fa-upload"></i>
 
-            Upload & Train AI Model
+            Upload Dataset for Validation
 
         </button>
 
+
     </form>
 
+
 </div>
+
+
+<!-- ========================================================= -->
+<!-- AI SYSTEM INFORMATION -->
+<!-- ========================================================= -->
 
 <div class="card">
 
@@ -201,40 +771,125 @@ model training from one place.
 
     </h2>
 
+
     <table>
 
-        <tr>
-            <th>Machine Learning Model</th>
-            <td>Random Forest Regressor</td>
-        </tr>
 
         <tr>
-            <th>Prediction Type</th>
-            <td>Vehicle Price Estimation</td>
-        </tr>
 
-        <tr>
-            <th>Dataset</th>
-            <td>Sri Lankan Vehicle Listings</td>
-        </tr>
+            <th>
+                Machine Learning Model
+            </th>
 
-        <tr>
-            <th>Status</th>
-            <td style="color:#06B6D4;font-weight:bold;">
-                ● Online
+            <td>
+                Random Forest Regressor
             </td>
+
         </tr>
 
+
         <tr>
-            <th>Version</th>
-            <td>Version 1.0</td>
+
+            <th>
+                Prediction Type
+            </th>
+
+            <td>
+                Used Vehicle Price Regression
+            </td>
+
         </tr>
+
+
+        <tr>
+
+            <th>
+                Input Features
+            </th>
+
+            <td>
+                Brand, Model, Year, Mileage and Location
+            </td>
+
+        </tr>
+
+
+        <tr>
+
+            <th>
+                Dataset
+            </th>
+
+            <td>
+                Historical Sri Lankan Used Vehicle Listings
+            </td>
+
+        </tr>
+
+
+        <tr>
+
+            <th>
+                Fairness Evaluation
+            </th>
+
+            <td>
+                Price-Band Model Error Tolerance
+            </td>
+
+        </tr>
+
+
+        <tr>
+
+            <th>
+                Model Management
+            </th>
+
+            <td>
+                Candidate Training, Review, Activation and Backup
+            </td>
+
+        </tr>
+
+
+        <tr>
+
+            <th>
+                Status
+            </th>
+
+            <td style="color:#06B6D4;font-weight:bold;">
+
+                ● Online
+
+            </td>
+
+        </tr>
+
+
+        <tr>
+
+            <th>
+                System Version
+            </th>
+
+            <td>
+                Version 2.0
+            </td>
+
+        </tr>
+
 
     </table>
 
-</div>
 
 </div>
+
+
+</div>
+
 
 </body>
+
 </html>

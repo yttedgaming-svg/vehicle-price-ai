@@ -108,13 +108,16 @@
 
                 <td>
 
-                    <a class="btn"
-                       href="/delete_check/{{ check['check_id'] }}"
-                       onclick="return confirm('Delete this vehicle check?')">
+                    <form method="POST"
+                        action="/delete_check/{{ check['check_id'] }}"
+                        style="display:inline;"
+                        onsubmit="return confirm('Delete this vehicle check?')">
 
-                        Delete
+                        <button type="submit" class="btn">
+                            Delete
+                        </button>
 
-                    </a>
+                    </form>
 
                 </td>
 
