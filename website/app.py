@@ -639,10 +639,8 @@ def login():
                 )
 
 
-        return (
-            "Invalid email or password"
-        )
-
+        flash("Invalid email or password.")
+        return redirect("/login")
 
     return render_template(
         "login.html"
